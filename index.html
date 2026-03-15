@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wajid — Creative Video Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--pink:#ff6ec7;--purple:#a18cd1;--bg:#0a0010;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:10px;height:10px;background:var(--pink);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(255,110,199,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.35s ease;}
+.bg-anim{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;background:linear-gradient(135deg,#0a0010,#160028,#0a0010,#1a0018,#0a0010);background-size:400% 400%;animation:bgShift 14s ease infinite;}
+@keyframes bgShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(90px);animation:orbFloat ease-in-out infinite;}
+.orb1{width:600px;height:600px;background:rgba(255,110,199,0.13);top:-150px;right:-150px;animation-duration:10s;}
+.orb2{width:500px;height:500px;background:rgba(161,140,209,0.1);bottom:-100px;left:-100px;animation-duration:13s;animation-delay:-5s;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0);}50%{transform:translate(40px,30px);}}
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:22px 70px;background:rgba(10,0,16,0.6);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,110,199,0.08);transition:border-color 0.4s;}
+nav.scrolled{border-bottom-color:rgba(255,110,199,0.2);}
+.nav-logo{font-family:'Dancing Script',cursive;font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.55);font-size:13px;text-decoration:none;transition:color 0.3s;letter-spacing:0.07em;}
+.nav-links a:hover{color:var(--pink);}
+.nav-cta{padding:10px 24px;border-radius:100px;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:13px;font-weight:600;text-decoration:none;cursor:none;transition:transform 0.3s,box-shadow 0.3s;box-shadow:0 0 30px rgba(255,110,199,0.3);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(255,110,199,0.6);}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:140px 40px 100px;position:relative;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,110,199,0.08);border:1px solid rgba(255,110,199,0.3);color:var(--pink);font-size:11px;font-weight:600;padding:10px 24px;border-radius:100px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:32px;animation:fadeUp 0.9s ease both;}
+.hero h1{font-family:'Dancing Script',cursive;font-size:clamp(100px,18vw,200px);font-weight:800;line-height:0.82;background:linear-gradient(135deg,#fff 0%,var(--pink) 50%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp 0.9s 0.1s ease both;margin-bottom:28px;filter:drop-shadow(0 0 60px rgba(255,110,199,0.3));}
+.hero-role{font-size:clamp(13px,2vw,18px);font-weight:300;color:rgba(255,255,255,0.45);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:20px;animation:fadeUp 0.9s 0.15s ease both;}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,0.45);max-width:480px;margin:0 auto 50px;line-height:1.8;animation:fadeUp 0.9s 0.2s ease both;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.9s 0.3s ease both;}
+.btn-pink{padding:17px 42px;border-radius:100px;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:transform 0.3s,box-shadow 0.3s;box-shadow:0 0 50px rgba(255,110,199,0.45);letter-spacing:0.05em;cursor:none;display:inline-block;}
+.btn-pink:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 0 80px rgba(255,110,199,0.75);}
+.btn-ghost{padding:17px 42px;border-radius:100px;border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.75);font-size:14px;text-decoration:none;transition:all 0.3s;letter-spacing:0.05em;cursor:none;display:inline-block;backdrop-filter:blur(10px);}
+.btn-ghost:hover{border-color:var(--pink);background:rgba(255,110,199,0.1);transform:translateY(-5px);}
+.hero-stats{display:flex;margin-top:64px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:20px;overflow:hidden;animation:fadeUp 0.9s 0.4s ease both;backdrop-filter:blur(10px);}
+.h-stat{flex:1;padding:24px 20px;text-align:center;border-right:1px solid rgba(255,255,255,0.06);}
+.h-stat:last-child{border-right:none;}
+.h-stat-n{font-family:'Dancing Script',cursive;font-size:36px;font-weight:700;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.h-stat-l{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.12em;margin-top:4px;text-transform:uppercase;}
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.2);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--pink),transparent);animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.section{padding:110px 70px;max-width:1300px;margin:0 auto;}
+.sec-label{color:var(--pink);font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.sec-label::before{content:'';width:30px;height:1px;background:var(--pink);}
+.sec-title{font-family:'Dancing Script',cursive;font-size:clamp(44px,6vw,80px);font-weight:700;background:linear-gradient(135deg,#fff,rgba(255,255,255,0.5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:56px;line-height:1.05;}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;}
+.video-card{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,rgba(255,110,199,0.08),rgba(161,140,209,0.08));border:1px solid rgba(255,110,199,0.1);cursor:none;aspect-ratio:9/16;transition:transform 0.5s cubic-bezier(0.23,1,0.32,1),box-shadow 0.5s,border-color 0.3s;}
+.video-card::after{content:'▶';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:32px;color:rgba(255,110,199,0.4);pointer-events:none;z-index:1;transition:opacity 0.3s;}
+.video-card.loaded::after{opacity:0;}
+.video-card:hover{transform:translateY(-12px) scale(1.03);box-shadow:0 40px 100px rgba(255,110,199,0.25),0 0 0 1px rgba(255,110,199,0.45);border-color:rgba(255,110,199,0.5);}
+.card-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.7s ease;}
+.video-card:hover .card-thumb{transform:scale(1.08);}
+.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(10,0,16,0.9) 0%,rgba(10,0,16,0.15) 55%,transparent 100%);opacity:0;transition:opacity 0.4s;}
+.video-card:hover .play-overlay{opacity:1;}
+.play-btn{width:64px;height:64px;border-radius:50%;background:rgba(255,110,199,0.92);display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(255,110,199,0.8);transform:scale(0.7);transition:transform 0.4s cubic-bezier(0.23,1,0.32,1);}
+.video-card:hover .play-btn,.featured-card:hover .play-btn{transform:scale(1);}
+.play-btn svg{width:24px;height:24px;fill:#fff;margin-left:4px;}
+.card-info{position:absolute;bottom:0;left:0;right:0;padding:24px 20px 20px;background:linear-gradient(to top,rgba(10,0,16,0.97),transparent);}
+.card-num{font-size:10px;color:var(--pink);font-weight:600;letter-spacing:0.15em;margin-bottom:6px;}
+.card-title{font-size:15px;font-weight:600;color:#fff;margin-bottom:5px;}
+.card-desc{font-size:12px;color:rgba(255,255,255,0.4);}
+.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.featured-card{position:relative;border-radius:26px;overflow:hidden;cursor:none;aspect-ratio:9/16;transition:transform 0.5s cubic-bezier(0.23,1,0.32,1),box-shadow 0.5s;}
+.featured-card::before{content:'';position:absolute;inset:-2px;background:linear-gradient(135deg,var(--pink),var(--purple),var(--pink),var(--purple));background-size:300% 300%;animation:borderAnim 4s linear infinite;border-radius:28px;z-index:-1;}
+.featured-card:hover{transform:translateY(-16px) scale(1.03);box-shadow:0 50px 120px rgba(255,110,199,0.35);}
+@keyframes borderAnim{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.featured-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.featured-badge{position:absolute;top:16px;left:16px;z-index:2;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-size:10px;font-weight:700;padding:7px 16px;border-radius:100px;letter-spacing:0.1em;box-shadow:0 4px 20px rgba(255,110,199,0.5);}
+.feat-overlay{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:rgba(10,0,16,0.35);opacity:0;transition:opacity 0.35s;}
+.featured-card:hover .feat-overlay{opacity:1;}
+.about-wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:90px;align-items:center;}
+.about-visual{position:relative;}
+.about-glow-box{border-radius:30px;overflow:hidden;aspect-ratio:3/4;background:linear-gradient(135deg,rgba(255,110,199,0.12),rgba(161,140,209,0.12));display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,110,199,0.2);position:relative;}
+.about-icon{font-size:120px;filter:drop-shadow(0 0 40px rgba(255,110,199,0.5));}
+.about-float-tag{position:absolute;background:rgba(10,0,16,0.8);border:1px solid rgba(255,110,199,0.25);backdrop-filter:blur(12px);border-radius:16px;padding:14px 20px;white-space:nowrap;}
+.tag-label{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px;letter-spacing:0.1em;}
+.tag-val{font-size:14px;font-weight:600;color:#fff;}
+.tag1{bottom:60px;right:-30px;animation:floatTag 4s ease-in-out infinite;}
+.tag2{top:60px;left:-30px;animation:floatTag 4s ease-in-out infinite;animation-delay:-2s;}
+@keyframes floatTag{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.about-eyebrow{color:var(--pink);font-size:12px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.about-eyebrow::before{content:'';width:24px;height:1px;background:var(--pink);}
+.about-h{font-family:'Dancing Script',cursive;font-size:58px;font-weight:700;line-height:1.05;margin-bottom:26px;background:linear-gradient(135deg,#fff,rgba(255,255,255,0.65));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.about-p{font-size:15px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.9;margin-bottom:18px;}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.about-tag{padding:8px 18px;border-radius:100px;background:rgba(255,110,199,0.08);border:1px solid rgba(255,110,199,0.2);color:rgba(255,255,255,0.7);font-size:12px;font-weight:500;}
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.skill-box{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:22px;padding:32px;transition:border-color 0.35s,background 0.35s,transform 0.35s;}
+.skill-box:hover{border-color:rgba(255,110,199,0.35);background:rgba(255,110,199,0.05);transform:translateY(-4px);}
+.sk-icon{font-size:28px;margin-bottom:16px;}
+.sk-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.sk-name{font-size:14px;font-weight:500;color:rgba(255,255,255,0.85);}
+.sk-pct{font-size:13px;color:var(--pink);font-weight:700;}
+.sk-bg{height:4px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.sk-fill{height:100%;width:0%;border-radius:100px;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 0 12px rgba(255,110,199,0.6);transition:width 1.4s cubic-bezier(0.23,1,0.32,1);}
+.contact-outer{position:relative;border-radius:40px;overflow:hidden;padding:2px;background:linear-gradient(135deg,rgba(255,110,199,0.4),rgba(161,140,209,0.4),rgba(255,110,199,0.2));}
+.contact-box{text-align:center;background:linear-gradient(135deg,rgba(10,0,16,0.98),rgba(22,0,40,0.98));border-radius:38px;padding:90px 70px;position:relative;overflow:hidden;}
+.contact-box::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,110,199,0.08),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.contact-sub{font-size:16px;color:rgba(255,255,255,0.4);max-width:440px;margin:0 auto 50px;line-height:1.8;}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px;}
+.c-link{display:flex;align-items:center;gap:10px;padding:14px 28px;border-radius:100px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);text-decoration:none;font-size:13px;font-weight:500;transition:all 0.35s;cursor:none;}
+.c-link:hover{background:rgba(255,110,199,0.12);border-color:rgba(255,110,199,0.45);color:var(--pink);transform:translateY(-4px);}
+.c-link svg{width:17px;height:17px;flex-shrink:0;}
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.94);backdrop-filter:blur(28px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.4s;padding:20px;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{position:relative;width:min(420px,90vw);border-radius:28px;overflow:hidden;transform:scale(0.8) translateY(40px);transition:transform 0.5s cubic-bezier(0.23,1,0.32,1);box-shadow:0 50px 150px rgba(255,110,199,0.4);border:1px solid rgba(255,110,199,0.35);background:#000;}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0);}
+#modalVideo{width:100%;display:block;max-height:90vh;background:#000;}
+.modal-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(10,0,16,0.85);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:16px;cursor:none;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px);transition:all 0.25s;z-index:10;}
+.modal-close:hover{background:rgba(255,110,199,0.6);transform:scale(1.1) rotate(90deg);}
+footer{text-align:center;padding:50px;border-top:1px solid rgba(255,255,255,0.04);color:rgba(255,255,255,0.2);font-size:12px;letter-spacing:0.08em;}
+footer span{color:var(--pink);}
+.foot-logo{font-family:'Dancing Script',cursive;font-size:28px;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:12px;}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.shown{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-left.shown{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-right.shown{opacity:1;transform:translateX(0);}
+/* Fallback: if JS fails, show everything */
+.no-js .reveal,.no-js .reveal-left,.no-js .reveal-right{opacity:1;transform:none;}
+@media(max-width:900px){nav{padding:18px 24px;}.nav-links{display:none;}.section{padding:70px 24px;}.about-wrap{grid-template-columns:1fr;gap:50px;}.about-visual{max-width:300px;margin:0 auto;}.tag1,.tag2{display:none;}.featured-grid{grid-template-columns:1fr 1fr;}.skills-wrap{grid-template-columns:1fr;}.contact-box{padding:60px 28px;}.hero-stats{flex-wrap:wrap;}.h-stat{flex:1 1 45%;border-right:none;border-bottom:1px solid rgba(255,255,255,0.06);}}
+@media(max-width:600px){.video-grid{grid-template-columns:1fr 1fr;gap:12px;}.featured-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+<div class="bg-anim"></div>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+<div class="particles" id="particles"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Wajid</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/923065134548" class="nav-cta" target="_blank">Hire Me</a>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-badge">✦ Video Creator &amp; Digital Expert</div>
+    <h1>Wajid</h1>
+    <div class="hero-role">Cinematic · Creative · Digital</div>
+    <p class="hero-sub">I create videos that move people, websites that impress clients, and digital experiences nobody forgets.</p>
+    <div class="hero-btns">
+      <a href="#work" class="btn-pink">View My Work ✦</a>
+      <a href="#contact" class="btn-ghost">Let's Connect</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-n">7+</div><div class="h-stat-l">Videos</div></div>
+      <div class="h-stat"><div class="h-stat-n">100%</div><div class="h-stat-l">Passion</div></div>
+      <div class="h-stat"><div class="h-stat-n">∞</div><div class="h-stat-l">Creativity</div></div>
+      <div class="h-stat"><div class="h-stat-n">24/7</div><div class="h-stat-l">Available</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+</div>
+
+<div class="section" id="work">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">My Work</h2>
+  <div class="video-grid">
+    <div class="video-card reveal" onclick="openModal('v1')">
+      <video class="card-thumb" muted playsinline loop preload="metadata"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563765/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_K4VT6BSXW0ER0PVN833W_ivn265.mp4" type="video/mp4"></video>
+      <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="card-info"><div class="card-num">01</div><div class="card-title">Cinematic Edit</div><div class="card-desc">Dark cinematic short film</div></div>
+    </div>
+    <div class="video-card reveal" style="transition-delay:0.1s" onclick="openModal('v2')">
+      <video class="card-thumb" muted playsinline loop preload="metadata"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563773/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_LHW0FUMGCLAD9VNJ8T59_jtp3ec.mp4" type="video/mp4"></video>
+      <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="card-info"><div class="card-num">02</div><div class="card-title">Visual Story</div><div class="card-desc">Emotional visual narrative</div></div>
+    </div>
+    <div class="video-card reveal" style="transition-delay:0.2s" onclick="openModal('v3')">
+      <video class="card-thumb" muted playsinline loop preload="metadata"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563774/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_T7JGCKWLOG0ALXJ02O4N_fxwxtn.mp4" type="video/mp4"></video>
+      <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="card-info"><div class="card-num">03</div><div class="card-title">Motion Reel</div><div class="card-desc">Dynamic motion & energy</div></div>
+    </div>
+    <div class="video-card reveal" style="transition-delay:0.3s" onclick="openModal('v4')">
+      <video class="card-thumb" muted playsinline loop preload="metadata"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563770/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_IELXCEBWY4XM8TAAW3A2_kgxdru.mp4" type="video/mp4"></video>
+      <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="card-info"><div class="card-num">04</div><div class="card-title">Short Film</div><div class="card-desc">Viral short-form content</div></div>
+    </div>
+    <div class="video-card reveal" style="transition-delay:0.4s" onclick="openModal('v5')">
+      <video class="card-thumb" muted playsinline loop preload="metadata"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563780/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_AUSRZXOJPG3EQ2CQ45GJ_y3u2ld.mp4" type="video/mp4"></video>
+      <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="card-info"><div class="card-num">05</div><div class="card-title">Creative Vision</div><div class="card-desc">Bold creative direction</div></div>
+    </div>
+    <div class="video-card reveal" style="transition-delay:0.5s" onclick="openModal('v6')">
+      <video class="card-thumb" muted playsinline loop preload="metadata"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563773/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_G4PZ67EG91Y1J7APRCUM_mnowsq.mp4" type="video/mp4"></video>
+      <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="card-info"><div class="card-num">06</div><div class="card-title">Drama Reel</div><div class="card-desc">Dramatic storytelling</div></div>
+    </div>
+    <div class="video-card reveal" style="transition-delay:0.6s" onclick="openModal('v7')">
+      <video class="card-thumb" muted playsinline loop preload="metadata"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773562903/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_Y24LW8XF0ZH7PQJTU1OS_af08kc.mp4" type="video/mp4"></video>
+      <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="card-info"><div class="card-num">07</div><div class="card-title">Content Drop</div><div class="card-desc">High-engagement social content</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="featured">
+  <div class="sec-label">Selected</div>
+  <h2 class="sec-title">Best Works</h2>
+  <div class="featured-grid">
+    <div class="featured-card reveal" data-video="v1">
+      <div class="featured-badge">⭐ Featured</div>
+      <video muted autoplay playsinline loop preload="auto"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563765/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_K4VT6BSXW0ER0PVN833W_ivn265.mp4" type="video/mp4"></video>
+      <div class="feat-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+    </div>
+    <div class="featured-card reveal" style="transition-delay:0.15s" data-video="v5">
+      <div class="featured-badge">🔥 Top Pick</div>
+      <video muted autoplay playsinline loop preload="auto"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563780/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_AUSRZXOJPG3EQ2CQ45GJ_y3u2ld.mp4" type="video/mp4"></video>
+      <div class="feat-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+    </div>
+    <div class="featured-card reveal" style="transition-delay:0.3s" data-video="v6">
+      <div class="featured-badge">💫 Must See</div>
+      <video muted autoplay playsinline loop preload="auto"><source src="https://res.cloudinary.com/doroipibe/video/upload/v1773563773/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_G4PZ67EG91Y1J7APRCUM_mnowsq.mp4" type="video/mp4"></video>
+      <div class="feat-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="about">
+  <div class="about-wrap">
+    <div class="about-visual reveal-left">
+      <div class="about-glow-box"><div class="about-icon">🎬</div></div>
+      <div class="about-float-tag tag1"><div class="tag-label">Specialty</div><div class="tag-val">Cinematic Videos</div></div>
+      <div class="about-float-tag tag2"><div class="tag-label">Status</div><div class="tag-val">Available ✓</div></div>
+    </div>
+    <div class="reveal-right" style="transition-delay:0.15s">
+      <div class="about-eyebrow">About Me</div>
+      <div class="about-h">Hi, I'm Wajid.</div>
+      <p class="about-p">I'm a video creator and digital expert who turns raw ideas into cinematic experiences. From short-form viral content to emotional storytelling — I craft videos that move people.</p>
+      <p class="about-p">I also build beautiful websites — surprise pages, portfolio sites, and creative digital projects. My work lives at the intersection of creativity and technology.</p>
+      <p class="about-p">Every project I take on is built with full passion and zero shortcuts. If you have a vision, I'll make it real.</p>
+      <div class="about-tags">
+        <span class="about-tag">🎬 Video Creation</span>
+        <span class="about-tag">✨ Creative Direction</span>
+        <span class="about-tag">🌐 Web Design</span>
+        <span class="about-tag">🤖 AI Expert</span>
+        <span class="about-tag">📱 Content Strategy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="skills">
+  <div class="sec-label">Expertise</div>
+  <h2 class="sec-title">My Skills</h2>
+  <div class="skills-wrap">
+    <div class="skill-box reveal"><div class="sk-icon">🎬</div><div class="sk-row"><span class="sk-name">Video Editing & Creation</span><span class="sk-pct">95%</span></div><div class="sk-bg"><div class="sk-fill" data-w="95"></div></div></div>
+    <div class="skill-box reveal" style="transition-delay:0.1s"><div class="sk-icon">✨</div><div class="sk-row"><span class="sk-name">Creative Storytelling</span><span class="sk-pct">92%</span></div><div class="sk-bg"><div class="sk-fill" data-w="92"></div></div></div>
+    <div class="skill-box reveal" style="transition-delay:0.2s"><div class="sk-icon">🎨</div><div class="sk-row"><span class="sk-name">Visual Design & Thumbnails</span><span class="sk-pct">88%</span></div><div class="sk-bg"><div class="sk-fill" data-w="88"></div></div></div>
+    <div class="skill-box reveal" style="transition-delay:0.3s"><div class="sk-icon">🌐</div><div class="sk-row"><span class="sk-name">Web Design & Development</span><span class="sk-pct">85%</span></div><div class="sk-bg"><div class="sk-fill" data-w="85"></div></div></div>
+    <div class="skill-box reveal" style="transition-delay:0.4s"><div class="sk-icon">🤖</div><div class="sk-row"><span class="sk-name">AI Expert & Content Strategy</span><span class="sk-pct">96%</span></div><div class="sk-bg"><div class="sk-fill" data-w="96"></div></div></div>
+    <div class="skill-box reveal" style="transition-delay:0.5s"><div class="sk-icon">📱</div><div class="sk-row"><span class="sk-name">Social Media Content</span><span class="sk-pct">90%</span></div><div class="sk-bg"><div class="sk-fill" data-w="90"></div></div></div>
+  </div>
+</div>
+
+<div class="section" id="contact">
+  <div class="contact-outer reveal">
+    <div class="contact-box">
+      <div class="sec-label" style="justify-content:center;">Let's Connect</div>
+      <h2 class="sec-title" style="margin-bottom:18px;">Work With Me</h2>
+      <p class="contact-sub">Have a project in mind? I'd love to create something amazing together. Reach out — let's make it happen.</p>
+      <a href="https://wa.me/923065134548" class="btn-pink" target="_blank">Message on WhatsApp ✦</a>
+      <div class="contact-links">
+        <a href="https://wa.me/923065134548" class="c-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.553 4.116 1.517 5.847L.057 23.999l6.305-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.366l-.36-.214-3.736.979 1-3.636-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+          +92 306 5134548
+        </a>
+        <a href="https://instagram.com/wajid.hun" class="c-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @wajid.hun
+        </a>
+        <a href="/cdn-cgi/l/email-protection#94e3f5fefdf0fce1faa7a6a1d4f3f9f5fdf8baf7fbf9" class="c-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span class="__cf_email__" data-cfemail="c7b0a6adaea3afb2a9f4f5f287a0aaa6aeabe9a4a8aa">[email&#160;protected]</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="foot-logo">Wajid</span>
+  <p>Crafted with <span>♥</span> &nbsp;·&nbsp; Creative Video Creator &amp; Digital Expert &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <video id="modalVideo" controls playsinline></video>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const VIDEO_SRCS = {
+  v1:"https://res.cloudinary.com/doroipibe/video/upload/v1773563765/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_K4VT6BSXW0ER0PVN833W_ivn265.mp4",
+  v2:"https://res.cloudinary.com/doroipibe/video/upload/v1773563773/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_LHW0FUMGCLAD9VNJ8T59_jtp3ec.mp4",
+  v3:"https://res.cloudinary.com/doroipibe/video/upload/v1773563774/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_T7JGCKWLOG0ALXJ02O4N_fxwxtn.mp4",
+  v4:"https://res.cloudinary.com/doroipibe/video/upload/v1773563770/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_IELXCEBWY4XM8TAAW3A2_kgxdru.mp4",
+  v5:"https://res.cloudinary.com/doroipibe/video/upload/v1773563780/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_AUSRZXOJPG3EQ2CQ45GJ_y3u2ld.mp4",
+  v6:"https://res.cloudinary.com/doroipibe/video/upload/v1773563773/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_G4PZ67EG91Y1J7APRCUM_mnowsq.mp4",
+  v7:"https://res.cloudinary.com/doroipibe/video/upload/v1773562903/_storage_emulated_0_Android_data_com.fawazapp.blackhole_files_DCIM_blackhole_Y24LW8XF0ZH7PQJTU1OS_af08kc.mp4"
+};
+const cur=document.getElementById('cursor'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+const pc=document.getElementById('particles');
+const em=['💕','✨','⭐','🌸','💫','🎬','✦','💖','🎥','🌟'];
+function sp(){const el=document.createElement('span');el.style.cssText=`position:absolute;font-size:${10+Math.random()*16}px;left:${Math.random()*100}vw;animation:floatUp ${8+Math.random()*9}s ${Math.random()*4}s linear forwards;opacity:0;pointer-events:none;`;el.textContent=em[Math.floor(Math.random()*em.length)];pc.appendChild(el);setTimeout(()=>el.remove(),20000);}
+setInterval(sp,800);for(let i=0;i<12;i++)setTimeout(sp,i*120);
+const st=document.createElement('style');st.textContent='@keyframes floatUp{0%{opacity:0;transform:translateY(100vh) rotate(0deg) scale(0.5);}15%{opacity:0.9;}85%{opacity:0.3;}100%{opacity:0;transform:translateY(-200px) rotate(720deg) scale(1.2);}}';document.head.appendChild(st);
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+// Load first frame (thumbnail) for all cards on page load
+document.querySelectorAll('.card-thumb').forEach(v=>{
+  v.preload='metadata';
+  v.load();
+  v.addEventListener('loadedmetadata',()=>{
+    v.currentTime=0.1;
+    v.closest('.video-card').classList.add('loaded');
+  },{once:true});
+  v.addEventListener('error',()=>{
+    // show play icon still if error
+  });
+});
+
+// Desktop: hover to play, leave to pause
+// Mobile: tap card opens modal directly (handled by onclick)
+const isMobile = window.matchMedia('(hover: none)').matches;
+document.querySelectorAll('.video-card').forEach(card=>{
+  const v=card.querySelector('.card-thumb');if(!v)return;
+  if(!isMobile){
+    card.addEventListener('mouseenter',()=>{ v.play().catch(()=>{}); });
+    card.addEventListener('mouseleave',()=>{ v.pause(); v.currentTime=0.1; });
+  }
+});
+const modal=document.getElementById('modal'),mv=document.getElementById('modalVideo');
+function openModal(key){
+  const src=VIDEO_SRCS[key];if(!src)return;
+  mv.setAttribute('src',src);
+  mv.load();
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+  mv.addEventListener('canplay',()=>{mv.play().catch(()=>{});},{once:true});
+}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';setTimeout(()=>{mv.pause();mv.removeAttribute('src');mv.load();},450);}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.querySelectorAll('.featured-card').forEach(c=>{const k=c.dataset.video;if(k)c.addEventListener('click',()=>openModal(k));});
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('shown');
+      e.target.querySelectorAll('.sk-fill').forEach(b=>{
+        setTimeout(()=>{ b.style.width=b.dataset.w+'%'; },200);
+      });
+    }
+  });
+},{threshold:0, rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
+
+// FALLBACK: force-show everything after 1.2s in case observer fails on mobile
+setTimeout(()=>{
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{
+    el.classList.add('shown');
+    el.querySelectorAll('.sk-fill').forEach(b=>{ b.style.width=b.dataset.w+'%'; });
+  });
+},1200);
+</script>
+</body>
+</html>
